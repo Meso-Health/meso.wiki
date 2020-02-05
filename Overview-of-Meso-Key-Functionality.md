@@ -89,7 +89,7 @@ Diagram of Submission States: TODO: add back diagram
 
 **Claim Preparation**
 
-Claim preparation begins with a user attempting to locate an open *identification_event* record (created in [Identification](#bookmark=kix.ysvpo8cv3ulk)). If one is not found, such as during a network outage, then the user enters a manual flow and creates a duplicate *identification_event* record and a placeholder *member *record to hold the relevant information. The duplicate *identification_event *functions the same as the original *identification_event*, but might be cleaned up through (TODO: Add link to backend architecture doc at reconciliation header). The placeholder *member* will not have a *household* record or enrollment information, and will not appear in any future searches.
+Claim preparation begins with a user attempting to locate an open *identification_event* record (created in [Identification](#bookmark=kix.ysvpo8cv3ulk)). If one is not found, such as during a network outage, then the user enters a manual flow and creates a duplicate *identification_event* record and a placeholder *member *record to hold the relevant information. The duplicate *identification_event *functions the same as the original *identification_event*, but might be cleaned up through [reconciliation](https://github.com/Meso-Health/meso/wiki/Meso-Backend-Architecture). The placeholder *member* will not have a *household* record or enrollment information, and will not appear in any future searches.
 
 After the user has entered the claim information, if the user is using the React Web App, the existing *started* *encounter* record is updated with that information and the *encounter* record’s *submission_state* value will be assigned to *prepared*. If the Web App is offline or is not showing an *identification*, the submission worker can manually re-identify the patient, which creates a duplicate *identification* and a new *prepared* *encounter* to be reconciled later. If the user is using the Claims Submission Android App, a new *prepared* *encounter* record is created with all the relevant claim information.
 
@@ -128,7 +128,7 @@ Claim Preparation Workflow Summary
 
 In addition to the root *encounter* record, claim information is represented through associated *encounter_item*, *diagnosis*, and *billable* records. Changes to line item prices are modeled through *price_schedule* records.
 
-For more information refer to the Meso (TODO: add link to PWA doc) and the Meso (TODO: add link to offline first architecture doc).  
+For more information refer to the [Meso Progressive Web App](https://github.com/Meso-Health/meso/wiki/Meso-Progressive-Web-Application) and the [Meso Offline First Architecture](https://github.com/Meso-Health/meso/wiki/Meso-Offline-First-Architecture).  
 
 **Provider Admin Review**
 
@@ -169,8 +169,6 @@ Below is an example claim adjudication lifecycle:
 4. The claim is returned and revised a second time. There are now three *encounter* records: two are in the *revised* state and one is in the *pending* state. Each one points to the next in the order it was made, and the last in the chain is the pending *encounter*.
 
 5. The claim is approved by an adjudicator. There are three *encounter* records with the same claim ID: two are in the *revised* state and the final one in the chain is in the *approved* state.
-
-Diagram of Adjudication States: TODO: add back diagram
 
 Note that while the adjudication flow creates new encounters to track history, the submission flow does not. All submission state changes are performed directly on the relevant *encounter* record.
 
