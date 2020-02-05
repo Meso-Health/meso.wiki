@@ -85,8 +85,6 @@ Example claim submission lifecycle for a hospital:
 
 5. The payer admin approves the claim for submission, setting the *encounter* to *submitted* and ready for adjudication.
 
-Diagram of Submission States: TODO: add back diagram
-
 **Claim Preparation**
 
 Claim preparation begins with a user attempting to locate an open *identification_event* record (created in [Identification](#bookmark=kix.ysvpo8cv3ulk)). If one is not found, such as during a network outage, then the user enters a manual flow and creates a duplicate *identification_event* record and a placeholder *member *record to hold the relevant information. The duplicate *identification_event *functions the same as the original *identification_event*, but might be cleaned up through [reconciliation](https://github.com/Meso-Health/meso/wiki/Meso-Backend-Architecture). The placeholder *member* will not have a *household* record or enrollment information, and will not appear in any future searches.
@@ -263,7 +261,7 @@ A system_admin role has access to the admin panel.
 
 The admin panel provides a quick way to Create/Read/Update/Delete key records like the ones shown above. Important functions include creating users and enrollment periods and card batches, adjusting fees and adjudication limits, as well as bulk-importing records like billables and price schedules.
 
-For more technical documentation, see the (TODO: Link to backend doc) doc.
+For more technical documentation, see the [Meso Backend Architecture](https://github.com/Meso-Health/meso/wiki/Meso-Backend-Architecture).
 
 **Pilot Regions**
 
